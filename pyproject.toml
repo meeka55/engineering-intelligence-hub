@@ -1,0 +1,14 @@
+[project]
+name = "engineering-intelligence-hub"
+version = "0.1.0"
+description = "AI-powered Engineering and Security Intelligence Platform"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"

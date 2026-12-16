@@ -191,6 +191,8 @@ The retrieval evaluation uses a labelled benchmark dataset containing 10 enginee
 
 Semantic retrieval achieved the highest recorded Precision@5 and Recall@5. Semantic and hybrid retrieval achieved the same MRR in this benchmark.
 
+![Retrieval strategy benchmark comparison](benchmark-results/retrieval-comparison.svg)
+
 ### Run Evaluation
 
 ```bash

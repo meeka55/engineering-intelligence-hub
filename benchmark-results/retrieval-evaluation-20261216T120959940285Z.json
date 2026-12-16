@@ -1,0 +1,644 @@
+{
+  "schema_version": 1,
+  "evaluated_at": "2026-12-16T12:09:59.940285+00:00",
+  "repository": "enterprise-sso-iam-lab",
+  "model": "BAAI/bge-small-en-v1.5",
+  "evaluation_k": 5,
+  "candidate_limit": 25,
+  "benchmark": [
+    {
+      "query": "Where is JWT access token signature and claims validation implemented?",
+      "relevant_files": [
+        "app/security.py",
+        "tests/test_security.py"
+      ]
+    },
+    {
+      "query": "How is OpenID Connect configured with Keycloak and PKCE?",
+      "relevant_files": [
+        "app/oidc.py",
+        "app/config.py",
+        "app/main.py"
+      ]
+    },
+    {
+      "query": "Where is the OIDC authorization callback handled?",
+      "relevant_files": [
+        "app/main.py",
+        "app/oidc.py"
+      ]
+    },
+    {
+      "query": "How are user roles enforced on protected endpoints?",
+      "relevant_files": [
+        "app/main.py",
+        "tests/test_app.py"
+      ]
+    },
+    {
+      "query": "How are audit events logged and persisted to the database?",
+      "relevant_files": [
+        "app/audit.py",
+        "app/database.py",
+        "tests/test_audit.py"
+      ]
+    },
+    {
+      "query": "How are audit events filtered, summarized and paginated?",
+      "relevant_files": [
+        "app/audit_reader.py",
+        "app/main.py",
+        "tests/test_audit_reader.py"
+      ]
+    },
+    {
+      "query": "How does the application validate JWT audience and authorized party claims?",
+      "relevant_files": [
+        "app/security.py",
+        "tests/test_security.py"
+      ]
+    },
+    {
+      "query": "Where are authentication and authorization failures recorded?",
+      "relevant_files": [
+        "app/audit.py",
+        "app/main.py",
+        "tests/test_audit.py"
+      ]
+    },
+    {
+      "query": "Where are environment variables and OIDC settings defined?",
+      "relevant_files": [
+        "app/config.py",
+        ".env.example"
+      ]
+    },
+    {
+      "query": "How does the application handle login and logout sessions?",
+      "relevant_files": [
+        "app/main.py",
+        "app/oidc.py",
+        "tests/test_app.py"
+      ]
+    }
+  ],
+  "retrievers": {
+    "keyword": {
+      "total_queries": 10,
+      "k": 5,
+      "metrics": {
+        "precision_at_k": 0.42000000000000004,
+        "recall_at_k": 0.85,
+        "mrr": 0.8333333333333334
+      },
+      "query_results": [
+        {
+          "query": "Where is JWT access token signature and claims validation implemented?",
+          "relevant_files": [
+            "app/security.py",
+            "tests/test_security.py"
+          ],
+          "retrieved_files": [
+            "app/security.py",
+            "README.md",
+            "tests/test_security.py",
+            "app/main.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How is OpenID Connect configured with Keycloak and PKCE?",
+          "relevant_files": [
+            "app/config.py",
+            "app/main.py",
+            "app/oidc.py"
+          ],
+          "retrieved_files": [
+            "app/oidc.py",
+            "app/config.py",
+            "README.md",
+            ".env.example",
+            "tests/test_security.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 0.6666666666666666,
+          "mrr": 1.0
+        },
+        {
+          "query": "Where is the OIDC authorization callback handled?",
+          "relevant_files": [
+            "app/main.py",
+            "app/oidc.py"
+          ],
+          "retrieved_files": [
+            "app/main.py",
+            "app/config.py",
+            "README.md",
+            "app/security.py",
+            "app/audit.py"
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "query": "How are user roles enforced on protected endpoints?",
+          "relevant_files": [
+            "app/main.py",
+            "tests/test_app.py"
+          ],
+          "retrieved_files": [
+            "README.md",
+            ".env.example",
+            "app/main.py",
+            "tests/test_app.py",
+            "docker-compose.yml"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 0.3333333333333333
+        },
+        {
+          "query": "How are audit events logged and persisted to the database?",
+          "relevant_files": [
+            "app/audit.py",
+            "app/database.py",
+            "tests/test_audit.py"
+          ],
+          "retrieved_files": [
+            "tests/test_audit.py",
+            "README.md",
+            "app/audit.py",
+            "tests/test_app.py",
+            "app/database.py"
+          ],
+          "precision_at_k": 0.6,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How are audit events filtered, summarized and paginated?",
+          "relevant_files": [
+            "app/audit_reader.py",
+            "app/main.py",
+            "tests/test_audit_reader.py"
+          ],
+          "retrieved_files": [
+            "README.md",
+            "tests/test_audit_reader.py",
+            "app/main.py",
+            "app/schema.sql",
+            "app/audit_reader.py"
+          ],
+          "precision_at_k": 0.6,
+          "recall_at_k": 1.0,
+          "mrr": 0.5
+        },
+        {
+          "query": "How does the application validate JWT audience and authorized party claims?",
+          "relevant_files": [
+            "app/security.py",
+            "tests/test_security.py"
+          ],
+          "retrieved_files": [
+            "tests/test_security.py",
+            "app/security.py",
+            "README.md",
+            ".env.example",
+            "app/main.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "Where are authentication and authorization failures recorded?",
+          "relevant_files": [
+            "app/audit.py",
+            "app/main.py",
+            "tests/test_audit.py"
+          ],
+          "retrieved_files": [
+            "app/main.py",
+            "tests/test_app.py",
+            "README.md",
+            "app/audit.py",
+            "app/templates/audit_dashboard.html"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 0.6666666666666666,
+          "mrr": 1.0
+        },
+        {
+          "query": "Where are environment variables and OIDC settings defined?",
+          "relevant_files": [
+            ".env.example",
+            "app/config.py"
+          ],
+          "retrieved_files": [
+            "app/config.py",
+            ".env.example",
+            "tests/test_security.py",
+            "docker-compose.yml",
+            "app/oidc.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How does the application handle login and logout sessions?",
+          "relevant_files": [
+            "app/main.py",
+            "app/oidc.py",
+            "tests/test_app.py"
+          ],
+          "retrieved_files": [
+            "README.md",
+            "app/main.py",
+            "app/audit.py",
+            ".env.example",
+            "tests/test_app.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 0.6666666666666666,
+          "mrr": 0.5
+        }
+      ]
+    },
+    "semantic": {
+      "total_queries": 10,
+      "k": 5,
+      "metrics": {
+        "precision_at_k": 0.44000000000000006,
+        "recall_at_k": 0.9,
+        "mrr": 0.95
+      },
+      "query_results": [
+        {
+          "query": "Where is JWT access token signature and claims validation implemented?",
+          "relevant_files": [
+            "app/security.py",
+            "tests/test_security.py"
+          ],
+          "retrieved_files": [
+            "app/security.py",
+            "tests/test_security.py",
+            "README.md",
+            "app/main.py",
+            "tests/test_app.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How is OpenID Connect configured with Keycloak and PKCE?",
+          "relevant_files": [
+            "app/config.py",
+            "app/main.py",
+            "app/oidc.py"
+          ],
+          "retrieved_files": [
+            "app/oidc.py",
+            "app/config.py",
+            "README.md",
+            ".env.example",
+            "app/main.py"
+          ],
+          "precision_at_k": 0.6,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "Where is the OIDC authorization callback handled?",
+          "relevant_files": [
+            "app/main.py",
+            "app/oidc.py"
+          ],
+          "retrieved_files": [
+            "app/main.py",
+            "README.md",
+            "app/oidc.py",
+            "tests/test_security.py",
+            "app/config.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How are user roles enforced on protected endpoints?",
+          "relevant_files": [
+            "app/main.py",
+            "tests/test_app.py"
+          ],
+          "retrieved_files": [
+            "app/main.py",
+            "tests/test_app.py",
+            "README.md",
+            "tests/test_security.py",
+            "app/templates/audit_dashboard.html"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How are audit events logged and persisted to the database?",
+          "relevant_files": [
+            "app/audit.py",
+            "app/database.py",
+            "tests/test_audit.py"
+          ],
+          "retrieved_files": [
+            "app/audit.py",
+            "tests/test_audit.py",
+            "app/audit_reader.py",
+            "app/main.py",
+            "tests/test_app.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 0.6666666666666666,
+          "mrr": 1.0
+        },
+        {
+          "query": "How are audit events filtered, summarized and paginated?",
+          "relevant_files": [
+            "app/audit_reader.py",
+            "app/main.py",
+            "tests/test_audit_reader.py"
+          ],
+          "retrieved_files": [
+            "app/audit_reader.py",
+            "tests/test_audit_reader.py",
+            "app/main.py",
+            "app/templates/audit_dashboard.html",
+            "app/audit.py"
+          ],
+          "precision_at_k": 0.6,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How does the application validate JWT audience and authorized party claims?",
+          "relevant_files": [
+            "app/security.py",
+            "tests/test_security.py"
+          ],
+          "retrieved_files": [
+            "tests/test_security.py",
+            "app/security.py",
+            "app/templates/audit_dashboard.html",
+            "README.md",
+            "tests/test_app.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "Where are authentication and authorization failures recorded?",
+          "relevant_files": [
+            "app/audit.py",
+            "app/main.py",
+            "tests/test_audit.py"
+          ],
+          "retrieved_files": [
+            "tests/test_app.py",
+            "app/main.py",
+            "README.md",
+            "tests/test_security.py",
+            "tests/test_audit.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 0.6666666666666666,
+          "mrr": 0.5
+        },
+        {
+          "query": "Where are environment variables and OIDC settings defined?",
+          "relevant_files": [
+            ".env.example",
+            "app/config.py"
+          ],
+          "retrieved_files": [
+            "app/config.py",
+            "app/main.py",
+            "app/oidc.py",
+            ".env.example",
+            "tests/test_security.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How does the application handle login and logout sessions?",
+          "relevant_files": [
+            "app/main.py",
+            "app/oidc.py",
+            "tests/test_app.py"
+          ],
+          "retrieved_files": [
+            "app/main.py",
+            "tests/test_app.py",
+            "README.md",
+            "tests/test_audit.py",
+            "app/config.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 0.6666666666666666,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "hybrid": {
+      "total_queries": 10,
+      "k": 5,
+      "metrics": {
+        "precision_at_k": 0.42000000000000004,
+        "recall_at_k": 0.8666666666666666,
+        "mrr": 0.95
+      },
+      "query_results": [
+        {
+          "query": "Where is JWT access token signature and claims validation implemented?",
+          "relevant_files": [
+            "app/security.py",
+            "tests/test_security.py"
+          ],
+          "retrieved_files": [
+            "app/security.py",
+            "tests/test_security.py",
+            "README.md",
+            "app/main.py",
+            "tests/test_app.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How is OpenID Connect configured with Keycloak and PKCE?",
+          "relevant_files": [
+            "app/config.py",
+            "app/main.py",
+            "app/oidc.py"
+          ],
+          "retrieved_files": [
+            "app/oidc.py",
+            "app/config.py",
+            "README.md",
+            ".env.example",
+            "app/security.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 0.6666666666666666,
+          "mrr": 1.0
+        },
+        {
+          "query": "Where is the OIDC authorization callback handled?",
+          "relevant_files": [
+            "app/main.py",
+            "app/oidc.py"
+          ],
+          "retrieved_files": [
+            "app/main.py",
+            "README.md",
+            "app/config.py",
+            "app/security.py",
+            "app/oidc.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How are user roles enforced on protected endpoints?",
+          "relevant_files": [
+            "app/main.py",
+            "tests/test_app.py"
+          ],
+          "retrieved_files": [
+            "app/main.py",
+            "README.md",
+            "tests/test_app.py",
+            ".env.example",
+            "tests/test_security.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How are audit events logged and persisted to the database?",
+          "relevant_files": [
+            "app/audit.py",
+            "app/database.py",
+            "tests/test_audit.py"
+          ],
+          "retrieved_files": [
+            "tests/test_audit.py",
+            "app/audit.py",
+            "app/audit_reader.py",
+            "tests/test_app.py",
+            "app/main.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 0.6666666666666666,
+          "mrr": 1.0
+        },
+        {
+          "query": "How are audit events filtered, summarized and paginated?",
+          "relevant_files": [
+            "app/audit_reader.py",
+            "app/main.py",
+            "tests/test_audit_reader.py"
+          ],
+          "retrieved_files": [
+            "tests/test_audit_reader.py",
+            "app/main.py",
+            "app/audit_reader.py",
+            "app/templates/audit_dashboard.html",
+            "app/schema.sql"
+          ],
+          "precision_at_k": 0.6,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How does the application validate JWT audience and authorized party claims?",
+          "relevant_files": [
+            "app/security.py",
+            "tests/test_security.py"
+          ],
+          "retrieved_files": [
+            "tests/test_security.py",
+            "app/security.py",
+            "README.md",
+            "app/main.py",
+            "app/templates/audit_dashboard.html"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "Where are authentication and authorization failures recorded?",
+          "relevant_files": [
+            "app/audit.py",
+            "app/main.py",
+            "tests/test_audit.py"
+          ],
+          "retrieved_files": [
+            "tests/test_app.py",
+            "app/main.py",
+            "README.md",
+            "tests/test_audit.py",
+            "app/templates/audit_dashboard.html"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 0.6666666666666666,
+          "mrr": 0.5
+        },
+        {
+          "query": "Where are environment variables and OIDC settings defined?",
+          "relevant_files": [
+            ".env.example",
+            "app/config.py"
+          ],
+          "retrieved_files": [
+            "app/config.py",
+            ".env.example",
+            "app/oidc.py",
+            "tests/test_security.py",
+            "app/main.py"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query": "How does the application handle login and logout sessions?",
+          "relevant_files": [
+            "app/main.py",
+            "app/oidc.py",
+            "tests/test_app.py"
+          ],
+          "retrieved_files": [
+            "app/main.py",
+            "README.md",
+            "tests/test_app.py",
+            "app/audit.py",
+            ".env.example"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 0.6666666666666666,
+          "mrr": 1.0
+        }
+      ]
+    }
+  }
+}

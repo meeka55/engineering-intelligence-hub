@@ -19,29 +19,28 @@ references.
 - Provide traceable answers with file and line references.
 - Evaluate retrieval quality and reduce unsupported answers.
 
-## Planned Architecture
+## Implemented Architecture
 
-1. **Ingestion:** Repository and document parsing.
-2. **Processing:** Code analysis, metadata extraction, and chunking.
-3. **Retrieval:** Vector search, BM25, and reranking.
-4. **RAG:** Context assembly and evidence-grounded generation.
-5. **Security Intelligence:** Security analysis and control mapping.
-6. **Evaluation:** Retrieval, answer quality, and security testing.
+1. Repository ingestion and text chunking.
+2. SQLite storage with FTS5 full-text indexing.
+3. Keyword and semantic retrieval.
+4. Hybrid retrieval using Reciprocal Rank Fusion (RRF).
+5. Evaluation using Precision@K, Recall@K, and MRR.
+6. FastAPI endpoints for ingestion, search, and evaluation history/comparison.
 
 ## Technology Stack
 
 | Component | Technology |
 |---|---|
-| Backend | Python, FastAPI |
+| Backend API | Python, FastAPI |
 | Configuration | Pydantic Settings |
-| RAG orchestration | LangChain or custom pipeline |
-| Embeddings | Sentence Transformers |
-| Vector database | Qdrant |
-| Keyword retrieval | BM25 |
-| Reranking | Cross-encoder |
-| Code analysis | Python AST, Tree-sitter |
+| Storage | SQLite, FTS5 |
+| Embeddings | Sentence Transformers, PyTorch |
+| Keyword retrieval | SQLite FTS5 |
+| Semantic retrieval | Sentence Transformers |
+| Hybrid retrieval | Reciprocal Rank Fusion |
+| Evaluation | Precision@K, Recall@K, MRR |
 | Testing | Pytest |
-| Deployment | Docker |
 
 ## Current Features
 
@@ -132,16 +131,11 @@ python -m pytest -q
 
 ## Development Status
 
-**Current milestone:** Application foundation completed.
+**Implemented:** Repository ingestion, chunking, SQLite FTS5 keyword search, semantic retrieval, hybrid retrieval, benchmark evaluation, evaluation artifacts, and evaluation history/comparison APIs.
 
-Upcoming milestones:
+**Current scope:** Retrieval and evaluation. LLM-generated answers, cross-encoder reranking, and production-grade automated security analysis are future extensions.
 
-- Repository and document ingestion.
-- Code-aware parsing and chunking.
-- Hybrid retrieval and reranking.
-- Evidence-grounded RAG.
-- Engineering and security intelligence.
-- Evaluation and deployment.
+**Test status:** 175 automated tests passed in the latest full-suite run.
 
 ## License
 

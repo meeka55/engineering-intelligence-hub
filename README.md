@@ -1,142 +1,238 @@
 # Engineering Intelligence Hub
 
-**AI-powered Engineering & Security Intelligence Platform**
+**AI-powered Engineering & Security Repository Intelligence Platform**
 
-Engineering Intelligence Hub is a source-grounded knowledge platform designed to help
-engineering and security teams understand software repositories, technical
-documentation, system architecture, and security controls.
+Engineering Intelligence Hub is a source-grounded repository intelligence platform that ingests software repositories, indexes source code and documentation, and retrieves relevant engineering information through keyword, semantic, and hybrid search.
 
-The platform will use Retrieval-Augmented Generation (RAG), hybrid search,
-reranking, and code intelligence to deliver evidence-backed answers with source
-references.
+It includes a retrieval evaluation framework that compares search quality using Precision@K, Recall@K, and Mean Reciprocal Rank (MRR).
 
-## Project Goals
+## Table of Contents
 
-- Index source code and technical documentation.
-- Answer engineering questions using retrieved project evidence.
-- Explain application architecture and code dependencies.
-- Identify potential security weaknesses for human review.
-- Provide traceable answers with file and line references.
-- Evaluate retrieval quality and reduce unsupported answers.
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [System Architecture](#system-architecture)
+- [Retrieval Pipeline](#retrieval-pipeline)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [Installation](#installation)
+- [API Reference](#api-reference)
+- [Evaluation Results](#evaluation-results)
+- [Testing](#testing)
+- [Security Considerations](#security-considerations)
+- [Limitations and Future Work](#limitations-and-future-work)
+- [License](#license)
 
-## Implemented Architecture
+## Overview
 
-1. Repository ingestion and text chunking.
-2. SQLite storage with FTS5 full-text indexing.
-3. Keyword and semantic retrieval.
-4. Hybrid retrieval using Reciprocal Rank Fusion (RRF).
-5. Evaluation using Precision@K, Recall@K, and MRR.
-6. FastAPI endpoints for ingestion, search, and evaluation history/comparison.
+The platform helps engineering and security teams search repository content and retrieve relevant implementation evidence.
+
+Its current scope includes:
+
+- Repository ingestion and source-code chunking.
+- Persistent storage and full-text indexing.
+- Semantic embeddings and vector similarity retrieval.
+- Hybrid retrieval using Reciprocal Rank Fusion.
+- Reproducible retrieval benchmarks and evaluation history.
+- FastAPI endpoints for ingestion, search, and evaluation.
+
+## Key Features
+
+- **Repository ingestion:** Safely scans supported source-code and documentation files.
+- **Contextual chunking:** Supports AST-aware Python chunking and line-based chunking.
+- **Keyword search:** SQLite FTS5 full-text search with BM25 ranking.
+- **Semantic search:** Local embeddings using FastEmbed.
+- **Hybrid search:** Combines keyword and semantic rankings using Reciprocal Rank Fusion.
+- **Evaluation:** Measures Precision@K, Recall@K, and MRR.
+- **Evaluation artifacts:** Saves timestamped JSON benchmark reports.
+- **Evaluation comparison:** Exposes evaluation history and comparison APIs.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Software Repository] --> B[Repository Ingestion]
+    B --> C[File Validation and Filtering]
+    C --> D[Source Code Chunking]
+    D --> E[SQLite Storage]
+    E --> F[FTS5 Keyword Index]
+    E --> G[FastEmbed Embeddings]
+    F --> H[Keyword Retrieval]
+    G --> I[Semantic Retrieval]
+    H --> J[Hybrid Retrieval - RRF]
+    I --> J
+    J --> K[Search API Results]
+    J --> L[Retrieval Evaluation]
+    L --> M[Evaluation Artifacts]
+    M --> N[Evaluation History and Comparison API]
+```
+
+### Architecture Components
+
+| Component | Responsibility |
+|---|---|
+| FastAPI | Ingestion, search, and evaluation APIs |
+| Ingestion | Repository validation, scanning, and chunking |
+| SQLite | Persistent storage for chunks and metadata |
+| FTS5 | Full-text keyword retrieval |
+| FastEmbed | Local semantic embeddings |
+| Hybrid retrieval | Combines keyword and semantic rankings |
+| Evaluation | Measures retrieval quality and stores reports |
+
+## Retrieval Pipeline
+
+1. **Ingest:** Scan a repository and identify supported files.
+2. **Chunk:** Split source code and documentation into manageable sections.
+3. **Store:** Persist chunks and metadata in SQLite.
+4. **Index:** Build keyword indexes and generate semantic embeddings.
+5. **Retrieve:** Execute keyword, semantic, or hybrid search.
+6. **Evaluate:** Compare retrieval strategies against labelled benchmark queries.
+
+### Reciprocal Rank Fusion
+
+Hybrid retrieval uses Reciprocal Rank Fusion (RRF):
+
+`score(d) = sum(1 / (k + rank(d)))`
+
+The default RRF constant is `k = 60`.
 
 ## Technology Stack
 
-| Component | Technology |
+| Layer | Technology |
 |---|---|
-| Backend API | Python, FastAPI |
+| Language | Python |
+| API framework | FastAPI |
 | Configuration | Pydantic Settings |
-| Storage | SQLite, FTS5 |
-| Embeddings | Sentence Transformers, PyTorch |
-| Keyword retrieval | SQLite FTS5 |
-| Semantic retrieval | Sentence Transformers |
-| Hybrid retrieval | Reciprocal Rank Fusion |
+| Database | SQLite |
+| Full-text search | SQLite FTS5 |
+| Embedding engine | FastEmbed |
+| Embedding model | BAAI/bge-small-en-v1.5 |
+| Embedding dimensions | 384 |
+| Hybrid ranking | Reciprocal Rank Fusion |
 | Evaluation | Precision@K, Recall@K, MRR |
 | Testing | Pytest |
 
-## Current Features
-
-- FastAPI application foundation.
-- Environment-based application configuration.
-- Structured application logging.
-- Root and health-check endpoints.
-- Interactive OpenAPI documentation.
-- Automated API tests.
 
 ## Project Structure
 
 ```text
-engineering-intelligence-hub/
-├── app/
-│   ├── api/
-│   ├── core/
-│   ├── evaluation/
-│   ├── ingestion/
-│   ├── rag/
-│   ├── retrieval/
-│   ├── security/
-│   └── main.py
-├── docs/
-├── tests/
-├── .env.example
-├── .gitignore
-├── pyproject.toml
-├── requirements.txt
-└── README.md
+app/
+├── api/
+├── core/
+├── evaluation/
+├── ingestion/
+├── retrieval/
+├── storage/
+└── main.py
+
+benchmark-results/
+tests/
+requirements.txt
+pyproject.toml
+README.md
 ```
 
-## Local Development
+## Installation
 
-### 1. Clone the repository
+### Prerequisites
+
+- Python 3.11 or later
+- Git
+
+### Setup
 
 ```bash
 git clone https://github.com/meeka55/engineering-intelligence-hub.git
 cd engineering-intelligence-hub
-```
-
-### 2. Create a virtual environment
-
-```bash
 python -m venv .venv
 source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-### 4. Configure environment variables
-
-```bash
+pip install -r requirements.txt
 cp .env.example .env
-```
-
-### 5. Start the application
-
-```bash
 python -m uvicorn app.main:app --reload
 ```
 
-## API Endpoints
+API documentation: `http://127.0.0.1:8000/docs`
+
+## API Reference
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/` | Application information |
 | GET | `/health` | Health check |
-| GET | `/docs` | Interactive API documentation |
+| POST | `/repositories/{repository_name}/ingest` | Ingest repository files |
+| GET | `/repositories/{repository_name}/search` | Keyword search |
+| POST | `/repositories/{repository_name}/embed` | Generate semantic embeddings |
+| GET | `/repositories/{repository_name}/semantic-search` | Semantic search |
+| GET | `/repositories/{repository_name}/hybrid-search` | Hybrid RRF search |
+| GET | `/evaluation/history` | Retrieve evaluation history |
+| GET | `/evaluation/compare` | Compare evaluation results |
 
-## Run Tests
+Interactive API documentation is available at `/docs` when the application is running.
+
+## Evaluation Results
+
+The retrieval evaluation uses a labelled benchmark dataset containing 10 engineering and security queries against the `enterprise-sso-iam-lab` repository.
+
+### Benchmark Configuration
+
+- Embedding model: `BAAI/bge-small-en-v1.5`
+- Embedding dimensions: 384
+- Evaluation queries: 10
+- Evaluation cutoff: K = 5
+- Candidate retrieval limit: 25
+- RRF constant: 60
+
+### Recorded Results
+
+| Strategy | Precision@5 | Recall@5 | MRR |
+|---|---:|---:|---:|
+| Keyword | 0.42 | 0.85 | 0.8333 |
+| Semantic | 0.44 | 0.90 | 0.95 |
+| Hybrid RRF | 0.42 | 0.8667 | 0.95 |
+
+Semantic retrieval achieved the highest recorded Precision@5 and Recall@5. Semantic and hybrid retrieval achieved the same MRR in this benchmark.
+
+### Run Evaluation
 
 ```bash
-python -m pytest -q
+PYTHONPATH=. python -m app.evaluation.run
 ```
 
-## Security Principles
+Ensure the benchmark repository is available, ingested, and embedded before running evaluation. Timestamped JSON reports are stored in `benchmark-results/`.
 
+## Testing
+
+The project includes automated tests covering ingestion, chunking, storage, keyword retrieval, embeddings, hybrid retrieval, evaluation, and API behaviour.
+
+Run the complete test suite:
+
+```bash
+PYTHONPATH=. pytest -q
+```
+
+Latest recorded full-suite result: **175 tests passed**.
+
+## Security Considerations
+
+- Repository ingestion is restricted to the configured workspace.
+- Symlinks and files outside the allowed repository boundary are rejected.
+- Generated and dependency directories are excluded from ingestion.
+- File size limits and supported file types reduce ingestion risk.
+- Repository content must be treated as untrusted input.
 - Never commit credentials, API keys, or local environment files.
-- Treat ingested repository content as untrusted input.
-- Keep source references attached to generated answers.
-- Do not present unverified security observations as confirmed vulnerabilities.
-- Require human review before acting on security findings.
+- Retrieved code and documentation should be reviewed before making security decisions.
 
-## Development Status
+## Limitations and Future Work
 
-**Implemented:** Repository ingestion, chunking, SQLite FTS5 keyword search, semantic retrieval, hybrid retrieval, benchmark evaluation, evaluation artifacts, and evaluation history/comparison APIs.
+The current implementation focuses on repository ingestion, retrieval, and evaluation. It does not yet generate LLM-based answers or perform autonomous vulnerability analysis.
 
-**Current scope:** Retrieval and evaluation. LLM-generated answers, cross-encoder reranking, and production-grade automated security analysis are future extensions.
+Potential extensions include:
 
-**Test status:** 175 automated tests passed in the latest full-suite run.
+- Retrieval-Augmented Generation (RAG) with source-grounded answers.
+- Cross-encoder reranking.
+- Code dependency and architecture analysis.
+- Security analysis workflows with human approval.
+- Retrieval observability and expanded benchmark datasets.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
